@@ -1,7 +1,7 @@
 function App() {
   return (
-    <div>
-      <h1>MockFabrik</h1>
+    <div className="min-h-screen bg-bg text-text-primary font-body">
+      <h1 className="text-2xl font-heading p-8">MockFabrik</h1>
     </div>
   )
 }
