@@ -21,9 +21,27 @@ export function generateField(field) {
 
 export function generateRecord(fields) {
   const record = {}
-  for (const field of fields) {
-    record[field.label] = generateField(field)
+
+  const nameField = fields.find((f) => f.type === 'name')
+  let firstName = null
+  let lastName = null
+
+  if (nameField) {
+    firstName = faker.person.firstName()
+    lastName = faker.person.lastName()
+    record[nameField.label] = `${firstName} ${lastName}`
   }
+
+  for (const field of fields) {
+    if (field.type === 'name') continue
+
+    if (field.type === 'email' && firstName) {
+      record[field.label] = faker.internet.email({ firstName, lastName })
+    } else {
+      record[field.label] = generateField(field)
+    }
+  }
+
   return record
 }
 
