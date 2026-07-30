@@ -1,31 +1,108 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import {
+  DndContext,
+  closestCenter,
+  PointerSensor,
+  KeyboardSensor,
+  useSensor,
+  useSensors,
+} from '@dnd-kit/core'
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+  sortableKeyboardCoordinates,
+  arrayMove,
+} from '@dnd-kit/sortable'
 import FieldBlock from '../components/SchemaBuilder/FieldBlock'
 import FieldTypeSelector from '../components/SchemaBuilder/FieldTypeSelector'
 import LivePreview from '../components/SchemaBuilder/LivePreview'
 import Button from '../components/ui/Button'
 import Modal from '../components/ui/Modal'
+import Slider from '../components/ui/Slider'
+import { generateRecords } from '../utils/fakerGenerators'
 
-const placeholderFields = [
-  { id: '1', label: 'Ad Soyad', type: 'name' },
-  { id: '2', label: 'E-posta', type: 'email' },
-  { id: '3', label: 'Şehir', type: 'city' },
-]
+let nextFieldId = 1
+
+function createField(fieldType) {
+  const id = `field-${nextFieldId++}`
+  return {
+    id,
+    label: fieldType.label,
+    type: fieldType.type,
+    ...fieldType.defaultConfig,
+  }
+}
 
 export default function SchemaBuilderPage() {
+  const navigate = useNavigate()
+  const [fields, setFields] = useState([])
+  const [recordCount, setRecordCount] = useState(10)
   const [isTypeSelectorOpen, setIsTypeSelectorOpen] = useState(false)
+  const [schemaName, setSchemaName] = useState('Yeni Şema')
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+  )
+
+  function handleAddField(fieldType) {
+    setFields((prev) => [...prev, createField(fieldType)])
+    setIsTypeSelectorOpen(false)
+  }
+
+  function handleDeleteField(fieldId) {
+    setFields((prev) => prev.filter((f) => f.id !== fieldId))
+  }
+
+  function handleUpdateField(updatedField) {
+    setFields((prev) =>
+      prev.map((f) => (f.id === updatedField.id ? updatedField : f))
+    )
+  }
+
+  function handleDragEnd(event) {
+    const { active, over } = event
+    if (!over || active.id === over.id) return
+    setFields((prev) => {
+      const oldIndex = prev.findIndex((f) => f.id === active.id)
+      const newIndex = prev.findIndex((f) => f.id === over.id)
+      return arrayMove(prev, oldIndex, newIndex)
+    })
+  }
+
+  function handleGenerate() {
+    if (fields.length === 0) return
+    const data = generateRecords(fields, recordCount)
+    navigate('/result', {
+      state: {
+        schemaName,
+        fields,
+        records: data,
+        recordCount,
+      },
+    })
+  }
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-text-primary">Şema Oluşturucu</h1>
+          <input
+            type="text"
+            value={schemaName}
+            onChange={(e) => setSchemaName(e.target.value)}
+            className="bg-transparent font-heading text-2xl font-bold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors"
+          />
           <p className="mt-1 text-sm text-text-secondary">Alanları ekle, sırala ve önizle.</p>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" onClick={() => setIsTypeSelectorOpen(true)}>
             + Alan Ekle
           </Button>
-          <Button size="sm">Üret</Button>
+          <Button size="sm" onClick={handleGenerate} disabled={fields.length === 0}>
+            Üret
+          </Button>
         </div>
       </div>
 
@@ -33,15 +110,54 @@ export default function SchemaBuilderPage() {
         <div className="lg:col-span-3 space-y-3">
           <div className="flex items-center justify-between mb-1">
             <h2 className="text-sm font-medium text-text-secondary">Alanlar</h2>
-            <span className="text-xs font-mono text-text-secondary">{placeholderFields.length} alan</span>
+            <span className="text-xs font-mono text-text-secondary">{fields.length} alan</span>
           </div>
-          {placeholderFields.map((field) => (
-            <FieldBlock key={field.id} label={field.label} type={field.type} />
-          ))}
+
+          {fields.length === 0 ? (
+            <div className="rounded-lg border border-dashed border-text-secondary/30 p-8 text-center">
+              <p className="text-sm text-text-secondary">
+                Henüz alan eklenmedi.{' '}
+                <button
+                  onClick={() => setIsTypeSelectorOpen(true)}
+                  className="text-accent hover:underline cursor-pointer"
+                >
+                  Alan ekle
+                </button>
+              </p>
+            </div>
+          ) : (
+            <DndContext
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              onDragEnd={handleDragEnd}
+            >
+              <SortableContext items={fields} strategy={verticalListSortingStrategy}>
+                {fields.map((field) => (
+                  <FieldBlock
+                    key={field.id}
+                    field={field}
+                    onDelete={handleDeleteField}
+                    onUpdate={handleUpdateField}
+                  />
+                ))}
+              </SortableContext>
+            </DndContext>
+          )}
+
+          <div className="mt-4">
+            <Slider
+              label="Kayıt Sayısı"
+              value={recordCount}
+              onChange={setRecordCount}
+              min={1}
+              max={500}
+              step={1}
+            />
+          </div>
         </div>
 
         <div className="lg:col-span-2">
-          <LivePreview />
+          <LivePreview fields={fields} />
         </div>
       </div>
 
@@ -50,7 +166,7 @@ export default function SchemaBuilderPage() {
         onClose={() => setIsTypeSelectorOpen(false)}
         title="Alan Tipi Seç"
       >
-        <FieldTypeSelector onSelect={() => setIsTypeSelectorOpen(false)} />
+        <FieldTypeSelector onSelect={handleAddField} />
       </Modal>
     </div>
   )
