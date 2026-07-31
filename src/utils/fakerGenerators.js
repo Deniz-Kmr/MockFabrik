@@ -1,5 +1,65 @@
 import { faker } from '@faker-js/faker/locale/tr'
 
+function generateTcKimlikNo() {
+  const digits = [faker.number.int({ min: 1, max: 9 })]
+  for (let i = 1; i < 9; i++) digits.push(faker.number.int({ min: 0, max: 9 }))
+  const oddSum = digits[0] + digits[2] + digits[4] + digits[6] + digits[8]
+  const evenSum = digits[1] + digits[3] + digits[5] + digits[7]
+  const d10 = ((oddSum * 7) - evenSum) % 10
+  digits.push(d10 < 0 ? d10 + 10 : d10)
+  const d11 = (digits.reduce((a, b) => a + b, 0)) % 10
+  digits.push(d11)
+  return digits.join('')
+}
+
+function generateVergiKimlikNo() {
+  return Array.from({ length: 10 }, () => faker.number.int({ min: 0, max: 9 })).join('')
+}
+
+const COMPANY_SUFFIXES = [
+  'Tekstil A.Ş.', 'Gıda San. Tic. Ltd. Şti.', 'İnşaat A.Ş.', 'Otomotiv San. Tic. A.Ş.',
+  'Makina San. Ltd. Şti.', 'Bilişim A.Ş.', 'Lojistik Ltd. Şti.', 'Enerji A.Ş.',
+  'Tarım Ürünleri San. Tic. Ltd. Şti.', 'Kimya San. A.Ş.', 'Mobilya San. Tic. Ltd. Şti.',
+  'Elektrik Elektronik A.Ş.', 'Plastik San. Tic. Ltd. Şti.', 'Metal San. A.Ş.',
+]
+
+function generateTurkishCompanyName() {
+  const name = faker.person.lastName()
+  const suffix = COMPANY_SUFFIXES[Math.floor(Math.random() * COMPANY_SUFFIXES.length)]
+  return `${name} ${suffix}`
+}
+
+function generateTurkishPhone() {
+  const prefixes = ['501', '502', '503', '505', '506', '507', '530', '531', '532', '533', '534', '535', '536', '537', '538', '539', '540', '541', '542', '543', '544', '545', '546', '547', '548', '549', '551', '552', '553', '554', '555', '556', '557', '558', '559']
+  const prefix = prefixes[Math.floor(Math.random() * prefixes.length)]
+  const rest = Array.from({ length: 7 }, () => faker.number.int({ min: 0, max: 9 })).join('')
+  return `+90 ${prefix} ${rest.slice(0, 3)} ${rest.slice(3, 5)} ${rest.slice(5)}`
+}
+
+const TURKISH_CITIES = [
+  'İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya', 'Adana', 'Konya', 'Gaziantep',
+  'Kayseri', 'Mersin', 'Eskişehir', 'Diyarbakır', 'Samsun', 'Denizli', 'Trabzon',
+  'Malatya', 'Erzurum', 'Sakarya', 'Manisa', 'Kocaeli',
+]
+
+const TURKISH_DISTRICTS = [
+  'Merkez', 'Yıldırım', 'Osmangazi', 'Nilüfer', 'Çankaya', 'Keçiören', 'Mamak',
+  'Kadıköy', 'Üsküdar', 'Beyoğlu', 'Şişli', 'Bornova', 'Karşıyaka', 'Seyhan',
+  'Meram', 'Selçuklu', 'Şahinbey', 'Kocasinan', 'Akdeniz', 'Atakum',
+]
+
+const STREET_TYPES = ['Caddesi', 'Sokak', 'Bulvarı']
+
+function generateTurkishAddress() {
+  const city = TURKISH_CITIES[Math.floor(Math.random() * TURKISH_CITIES.length)]
+  const district = TURKISH_DISTRICTS[Math.floor(Math.random() * TURKISH_DISTRICTS.length)]
+  const streetType = STREET_TYPES[Math.floor(Math.random() * STREET_TYPES.length)]
+  const streetName = faker.person.lastName()
+  const no = faker.number.int({ min: 1, max: 120 })
+  const daire = faker.number.int({ min: 1, max: 20 })
+  return `${streetName} ${streetType} No:${no} D:${daire}, ${district}/${city}`
+}
+
 function weightedRandom(options) {
   if (!options || options.length === 0) return null
   const hasWeights = options.some((o) => o.weight != null && o.weight > 0)
@@ -27,6 +87,11 @@ const generators = {
   avatar: () => faker.image.avatar(),
   uuid: () => faker.string.uuid(),
   enum: (field) => weightedRandom(field.options),
+  tcKimlikNo: () => generateTcKimlikNo(),
+  vergiKimlikNo: () => generateVergiKimlikNo(),
+  turkishCompanyName: () => generateTurkishCompanyName(),
+  turkishPhone: () => generateTurkishPhone(),
+  turkishAddress: () => generateTurkishAddress(),
 }
 
 export function generateField(field) {
