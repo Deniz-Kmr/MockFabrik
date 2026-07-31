@@ -95,6 +95,12 @@ export const FIELD_TYPES = [
     icon: '📍',
     defaultConfig: {},
   },
+  {
+    type: 'reference',
+    label: 'Referans (FK)',
+    icon: '🔗',
+    defaultConfig: { refSchemaId: null },
+  },
 ]
 
 export const TEMPLATES = []

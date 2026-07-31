@@ -92,6 +92,7 @@ const generators = {
   turkishCompanyName: () => generateTurkishCompanyName(),
   turkishPhone: () => generateTurkishPhone(),
   turkishAddress: () => generateTurkishAddress(),
+  reference: (field) => `[REF:${field.refSchemaId ?? 'undefined'}]`,
 }
 
 export function generateField(field) {

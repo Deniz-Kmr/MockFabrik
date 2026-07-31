@@ -138,6 +138,7 @@ export default function SchemaBuilderPage() {
                     field={field}
                     onDelete={handleDeleteField}
                     onUpdate={handleUpdateField}
+                    schemas={[]}
                   />
                 ))}
               </SortableContext>
