@@ -59,6 +59,12 @@ export const FIELD_TYPES = [
     icon: '{}',
     defaultConfig: {},
   },
+  {
+    type: 'enum',
+    label: 'Seçenek Listesi',
+    icon: '☰',
+    defaultConfig: { options: [{ value: 'Seçenek 1', weight: null }, { value: 'Seçenek 2', weight: null }] },
+  },
 ]
 
 export const TEMPLATES = []
