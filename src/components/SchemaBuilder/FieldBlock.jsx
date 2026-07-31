@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { FIELD_TYPES } from '../../interfaces'
+import WeightedOptionEditor from './WeightedOptionEditor'
 
 export default function FieldBlock({ field, onDelete, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false)
@@ -112,6 +113,13 @@ export default function FieldBlock({ field, onDelete, onUpdate }) {
           </button>
         </div>
       </div>
+
+      {field.type === 'enum' && (
+        <WeightedOptionEditor
+          options={field.options ?? []}
+          onChange={(options) => onUpdate({ ...field, options })}
+        />
+      )}
     </div>
   )
 }
