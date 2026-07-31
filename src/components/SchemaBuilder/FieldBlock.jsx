@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { FIELD_TYPES } from '../../interfaces'
+import WeightedOptionEditor from './WeightedOptionEditor'
+import ReferenceFieldPicker from './ReferenceFieldPicker'
 
-export default function FieldBlock({ field, onDelete, onUpdate }) {
+export default function FieldBlock({ field, onDelete, onUpdate, schemas }) {
   const [isEditing, setIsEditing] = useState(false)
   const [editLabel, setEditLabel] = useState(field.label)
 
@@ -112,6 +114,21 @@ export default function FieldBlock({ field, onDelete, onUpdate }) {
           </button>
         </div>
       </div>
+
+      {field.type === 'enum' && (
+        <WeightedOptionEditor
+          options={field.options ?? []}
+          onChange={(options) => onUpdate({ ...field, options })}
+        />
+      )}
+
+      {field.type === 'reference' && (
+        <ReferenceFieldPicker
+          refSchemaId={field.refSchemaId}
+          schemas={schemas}
+          onChange={(refSchemaId) => onUpdate({ ...field, refSchemaId })}
+        />
+      )}
     </div>
   )
 }

@@ -59,6 +59,48 @@ export const FIELD_TYPES = [
     icon: '{}',
     defaultConfig: {},
   },
+  {
+    type: 'enum',
+    label: 'Seçenek Listesi',
+    icon: '☰',
+    defaultConfig: { options: [{ value: 'Seçenek 1', weight: null }, { value: 'Seçenek 2', weight: null }] },
+  },
+  {
+    type: 'tcKimlikNo',
+    label: 'TC Kimlik No',
+    icon: '🪪',
+    defaultConfig: {},
+  },
+  {
+    type: 'vergiKimlikNo',
+    label: 'Vergi Kimlik No',
+    icon: '🧾',
+    defaultConfig: {},
+  },
+  {
+    type: 'turkishCompanyName',
+    label: 'Türkçe Firma Adı',
+    icon: '🏢',
+    defaultConfig: {},
+  },
+  {
+    type: 'turkishPhone',
+    label: 'Türkçe Telefon',
+    icon: '📱',
+    defaultConfig: {},
+  },
+  {
+    type: 'turkishAddress',
+    label: 'Türkçe Adres',
+    icon: '📍',
+    defaultConfig: {},
+  },
+  {
+    type: 'reference',
+    label: 'Referans (FK)',
+    icon: '🔗',
+    defaultConfig: { refSchemaId: null },
+  },
 ]
 
 export const TEMPLATES = []
