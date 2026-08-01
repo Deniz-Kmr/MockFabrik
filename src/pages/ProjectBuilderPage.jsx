@@ -19,10 +19,12 @@ import SchemaOrderList from '../components/ProjectBuilder/SchemaOrderList'
 import FieldBlock from '../components/SchemaBuilder/FieldBlock'
 import FieldTypeSelector from '../components/SchemaBuilder/FieldTypeSelector'
 import LivePreview from '../components/SchemaBuilder/LivePreview'
+import { BulkFillModeToggle } from '../components/SchemaBuilder/FillModeToggle'
 import Button from '../components/ui/Button'
 import Modal from '../components/ui/Modal'
 import Slider from '../components/ui/Slider'
 import { validateGenerationOrder, generateProjectData } from '../utils/referenceResolver'
+import { matchField } from '../utils/smartFieldMatcher'
 
 let nextFieldId = 1
 
@@ -97,6 +99,27 @@ export default function ProjectBuilderPage() {
     setIsTypeSelectorOpen(false)
   }
 
+  function handleAddCustomField(customField) {
+    if (!activeSchemaId) return
+    setSchemas((prev) =>
+      prev.map((s) =>
+        s.id === activeSchemaId ? { ...s, fields: [...s.fields, customField] } : s
+      )
+    )
+    setIsTypeSelectorOpen(false)
+  }
+
+  function handleBulkFillModeChange(mode) {
+    if (!activeSchemaId) return
+    setSchemas((prev) =>
+      prev.map((s) =>
+        s.id === activeSchemaId
+          ? { ...s, fields: s.fields.map((f) => (f.isCustom ? { ...f, fillMode: mode } : f)) }
+          : s
+      )
+    )
+  }
+
   function handleDeleteField(fieldId) {
     if (!activeSchemaId) return
     setSchemas((prev) =>
@@ -144,7 +167,7 @@ export default function ProjectBuilderPage() {
     const hasFields = schemas.some((s) => s.fields.length > 0)
     if (!hasFields) return
 
-    const { results, warnings: genWarnings } = generateProjectData(schemas, generationOrder)
+    const { results, warnings: genWarnings } = generateProjectData(schemas, generationOrder, matchField)
 
     navigate('/project-result', {
       state: {
@@ -217,6 +240,7 @@ export default function ProjectBuilderPage() {
                       className="bg-transparent font-heading text-lg font-semibold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors"
                     />
                     <span className="text-xs font-mono text-text-secondary">{activeSchema.fields.length} alan</span>
+                    <BulkFillModeToggle fields={activeSchema.fields} onBulkChange={handleBulkFillModeChange} />
                   </div>
                   <div className="flex items-center gap-2">
                     <Button variant="ghost" size="sm" onClick={() => setIsTypeSelectorOpen(true)}>
@@ -302,7 +326,7 @@ export default function ProjectBuilderPage() {
         onClose={() => setIsTypeSelectorOpen(false)}
         title="Alan Tipi Seç"
       >
-        <FieldTypeSelector onSelect={handleAddField} />
+        <FieldTypeSelector onSelect={handleAddField} onAddCustomField={handleAddCustomField} />
       </Modal>
     </div>
   )

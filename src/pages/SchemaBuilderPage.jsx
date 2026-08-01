@@ -17,10 +17,12 @@ import {
 import FieldBlock from '../components/SchemaBuilder/FieldBlock'
 import FieldTypeSelector from '../components/SchemaBuilder/FieldTypeSelector'
 import LivePreview from '../components/SchemaBuilder/LivePreview'
+import { BulkFillModeToggle } from '../components/SchemaBuilder/FillModeToggle'
 import Button from '../components/ui/Button'
 import Modal from '../components/ui/Modal'
 import Slider from '../components/ui/Slider'
 import { generateRecords } from '../utils/fakerGenerators'
+import { matchField } from '../utils/smartFieldMatcher'
 
 let nextFieldId = 1
 
@@ -51,6 +53,17 @@ export default function SchemaBuilderPage() {
     setIsTypeSelectorOpen(false)
   }
 
+  function handleAddCustomField(customField) {
+    setFields((prev) => [...prev, customField])
+    setIsTypeSelectorOpen(false)
+  }
+
+  function handleBulkFillModeChange(mode) {
+    setFields((prev) =>
+      prev.map((f) => (f.isCustom ? { ...f, fillMode: mode } : f))
+    )
+  }
+
   function handleDeleteField(fieldId) {
     setFields((prev) => prev.filter((f) => f.id !== fieldId))
   }
@@ -73,7 +86,7 @@ export default function SchemaBuilderPage() {
 
   function handleGenerate() {
     if (fields.length === 0) return
-    const data = generateRecords(fields, recordCount)
+    const data = generateRecords(fields, recordCount, matchField)
     navigate('/result', {
       state: {
         schemaName,
@@ -109,7 +122,10 @@ export default function SchemaBuilderPage() {
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className="lg:col-span-3 space-y-3">
           <div className="flex items-center justify-between mb-1">
-            <h2 className="text-sm font-medium text-text-secondary">Alanlar</h2>
+            <div className="flex items-center gap-4">
+              <h2 className="text-sm font-medium text-text-secondary">Alanlar</h2>
+              <BulkFillModeToggle fields={fields} onBulkChange={handleBulkFillModeChange} />
+            </div>
             <span className="text-xs font-mono text-text-secondary">{fields.length} alan</span>
           </div>
 
@@ -167,7 +183,7 @@ export default function SchemaBuilderPage() {
         onClose={() => setIsTypeSelectorOpen(false)}
         title="Alan Tipi Seç"
       >
-        <FieldTypeSelector onSelect={handleAddField} />
+        <FieldTypeSelector onSelect={handleAddField} onAddCustomField={handleAddCustomField} />
       </Modal>
     </div>
   )

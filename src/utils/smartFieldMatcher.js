@@ -120,14 +120,26 @@ const PATTERNS = [
     generator: () => faker.internet.username(),
   },
   {
-    keys: ['salary', 'maas', 'ucret', 'price', 'fiyat', 'tutar', 'amount', 'totalprice', 'totalamount', 'unitprice', 'birimfiyat', 'toplam'],
+    keys: ['salary', 'maas', 'ucret', 'wage'],
+    compatibleTypes: ['int', 'decimal'],
+    generator: (field) => {
+      const steps = faker.number.int({ min: 57, max: 300 })
+      const val = steps * 500
+      if (field.primitiveType === 'decimal') {
+        return parseFloat(val.toFixed(field.precision ?? 2))
+      }
+      return val
+    },
+  },
+  {
+    keys: ['price', 'fiyat', 'tutar', 'amount', 'totalprice', 'totalamount', 'unitprice', 'birimfiyat', 'toplam'],
     compatibleTypes: ['int', 'decimal'],
     generator: (field) => {
       if (field.primitiveType === 'decimal') {
-        const val = faker.number.float({ min: field.min ?? 100, max: field.max ?? 50000, fractionDigits: field.precision ?? 2 })
+        const val = faker.number.float({ min: 1, max: 50000, fractionDigits: field.precision ?? 2 })
         return parseFloat(val.toFixed(field.precision ?? 2))
       }
-      return faker.number.int({ min: field.min ?? 100, max: field.max ?? 50000 })
+      return faker.number.int({ min: 1, max: 50000 })
     },
   },
   {
@@ -169,11 +181,24 @@ export function matchField(label, primitiveType) {
   for (const pattern of PATTERNS) {
     if (!pattern.compatibleTypes.includes(primitiveType)) continue
     for (const key of pattern.keys) {
-      if (normalized === key || normalized.endsWith(key) || normalized.startsWith(key)) {
+      if (normalized === key) {
         return { matched: true, generator: pattern.generator, matchedKey: key }
       }
     }
   }
+
+  let bestMatch = null
+  let bestKeyLen = 0
+  for (const pattern of PATTERNS) {
+    if (!pattern.compatibleTypes.includes(primitiveType)) continue
+    for (const key of pattern.keys) {
+      if (key.length > bestKeyLen && (normalized.endsWith(key) || normalized.startsWith(key))) {
+        bestMatch = { matched: true, generator: pattern.generator, matchedKey: key }
+        bestKeyLen = key.length
+      }
+    }
+  }
+  if (bestMatch) return bestMatch
 
   if (primitiveType === 'bool') {
     for (const prefix of BOOL_PREFIXES) {
