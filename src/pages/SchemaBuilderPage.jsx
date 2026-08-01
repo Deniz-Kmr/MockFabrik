@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   DndContext,
   closestCenter,
@@ -21,6 +21,7 @@ import { BulkFillModeToggle } from '../components/SchemaBuilder/FillModeToggle'
 import Button from '../components/ui/Button'
 import Modal from '../components/ui/Modal'
 import Slider from '../components/ui/Slider'
+import useSchemas from '../hooks/useSchemas'
 import { generateRecords } from '../utils/fakerGenerators'
 import { matchField } from '../utils/smartFieldMatcher'
 
@@ -38,10 +39,28 @@ function createField(fieldType) {
 
 export default function SchemaBuilderPage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const editId = searchParams.get('id')
+
+  const { getSchema, addSchema, updateSchema } = useSchemas()
+
   const [fields, setFields] = useState([])
   const [recordCount, setRecordCount] = useState(10)
   const [isTypeSelectorOpen, setIsTypeSelectorOpen] = useState(false)
   const [schemaName, setSchemaName] = useState('Yeni Şema')
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    if (editId && !loaded) {
+      const existing = getSchema(editId)
+      if (existing) {
+        setSchemaName(existing.name)
+        setFields(existing.fields)
+        setRecordCount(existing.recordCount)
+      }
+      setLoaded(true)
+    }
+  }, [editId, loaded, getSchema])
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -84,6 +103,16 @@ export default function SchemaBuilderPage() {
     })
   }
 
+  function handleSave() {
+    if (fields.length === 0) return
+    if (editId) {
+      updateSchema(editId, { name: schemaName, fields, recordCount })
+    } else {
+      addSchema({ name: schemaName, fields, recordCount })
+    }
+    navigate('/my-schemas')
+  }
+
   function handleGenerate() {
     if (fields.length === 0) return
     const data = generateRecords(fields, recordCount, matchField)
@@ -112,6 +141,9 @@ export default function SchemaBuilderPage() {
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" onClick={() => setIsTypeSelectorOpen(true)}>
             + Alan Ekle
+          </Button>
+          <Button variant="ghost" size="sm" onClick={handleSave} disabled={fields.length === 0}>
+            {editId ? 'Güncelle' : 'Kaydet'}
           </Button>
           <Button size="sm" onClick={handleGenerate} disabled={fields.length === 0}>
             Üret
