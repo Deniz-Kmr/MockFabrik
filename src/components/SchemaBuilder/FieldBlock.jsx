@@ -59,6 +59,20 @@ export default function FieldBlock({ field, onDelete, onUpdate, schemas }) {
   function renderCustomConfig() {
     if (!field.isCustom) return null
 
+    if (field.fillMode === 'fixed') {
+      return (
+        <div className="flex items-center gap-2 mr-2">
+          <input
+            type="text"
+            value={field.fixedValue ?? ''}
+            onChange={(e) => onUpdate({ ...field, fixedValue: e.target.value })}
+            placeholder="Sabit değer girin"
+            className="w-40 bg-bg border border-text-secondary/30 rounded px-2 py-0.5 text-xs font-mono text-text-primary outline-none focus:border-purple-400 placeholder:text-text-secondary/40"
+          />
+        </div>
+      )
+    }
+
     const pt = field.primitiveType
     if (pt === 'int' || pt === 'decimal') {
       return (
