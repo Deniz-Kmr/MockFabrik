@@ -15,6 +15,18 @@ const entryCards = [
     accent: true,
   },
   {
+    title: 'Yeni Proje Oluştur',
+    description: 'Birden fazla şemayı grupla, FK bağımlılıklarıyla tutarlı veri üret.',
+    to: '/project-builder',
+    icon: (
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" strokeWidth="2" />
+        <path d="M10 12h12M10 16h12M10 20h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
+    accent: false,
+  },
+  {
     title: 'Şablon Galerisi',
     description: 'Hazır şema ve proje şablonlarıyla hızlıca başla.',
     to: '/templates',
@@ -48,7 +60,7 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {entryCards.map((card) => (
           <Link
             key={card.to}
