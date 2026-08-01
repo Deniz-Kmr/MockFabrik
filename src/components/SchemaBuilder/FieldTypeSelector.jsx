@@ -1,8 +1,12 @@
+import { useState } from 'react'
 import { FIELD_TYPES } from '../../interfaces'
+import CustomFieldEditor from './CustomFieldEditor'
 
 const BASIC_TYPES = ['name', 'email', 'number', 'date', 'city', 'phone', 'sentence', 'boolean', 'avatar', 'uuid']
 
-export default function FieldTypeSelector({ onSelect }) {
+export default function FieldTypeSelector({ onSelect, onAddCustomField }) {
+  const [tab, setTab] = useState('builtin')
+
   const basicTypes = FIELD_TYPES.filter((ft) => BASIC_TYPES.includes(ft.type))
   const advancedTypes = FIELD_TYPES.filter((ft) => !BASIC_TYPES.includes(ft.type))
 
@@ -23,19 +27,48 @@ export default function FieldTypeSelector({ onSelect }) {
 
   return (
     <div className="space-y-4">
-      <div>
-        <h4 className="text-xs font-mono text-text-secondary mb-2">Temel</h4>
-        <div className="grid grid-cols-2 gap-2">
-          {basicTypes.map(renderButton)}
-        </div>
+      <div className="flex border-b border-text-secondary/10">
+        <button
+          onClick={() => setTab('builtin')}
+          className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+            tab === 'builtin'
+              ? 'text-accent border-b-2 border-accent'
+              : 'text-text-secondary hover:text-text-primary'
+          }`}
+        >
+          Hazır Tipler
+        </button>
+        <button
+          onClick={() => setTab('custom')}
+          className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+            tab === 'custom'
+              ? 'text-accent border-b-2 border-accent'
+              : 'text-text-secondary hover:text-text-primary'
+          }`}
+        >
+          Özel Alan
+        </button>
       </div>
-      {advancedTypes.length > 0 && (
-        <div>
-          <h4 className="text-xs font-mono text-text-secondary mb-2">Gelişmiş</h4>
-          <div className="grid grid-cols-2 gap-2">
-            {advancedTypes.map(renderButton)}
+
+      {tab === 'builtin' ? (
+        <>
+          <div>
+            <h4 className="text-xs font-mono text-text-secondary mb-2">Temel</h4>
+            <div className="grid grid-cols-2 gap-2">
+              {basicTypes.map(renderButton)}
+            </div>
           </div>
-        </div>
+          {advancedTypes.length > 0 && (
+            <div>
+              <h4 className="text-xs font-mono text-text-secondary mb-2">Gelişmiş</h4>
+              <div className="grid grid-cols-2 gap-2">
+                {advancedTypes.map(renderButton)}
+              </div>
+            </div>
+          )}
+        </>
+      ) : (
+        <CustomFieldEditor onAdd={onAddCustomField} />
       )}
     </div>
   )
