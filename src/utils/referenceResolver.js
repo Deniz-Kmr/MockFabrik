@@ -59,7 +59,7 @@ export function validateGenerationOrder(schemas, generationOrder) {
   return warnings
 }
 
-export function generateProjectData(schemas, generationOrder) {
+export function generateProjectData(schemas, generationOrder, matchFieldFn) {
   const warnings = validateGenerationOrder(schemas, generationOrder)
   const idPool = {}
   const results = {}
@@ -75,7 +75,7 @@ export function generateProjectData(schemas, generationOrder) {
       const id = faker.string.uuid()
       ids.push(id)
 
-      const record = generateRecord(schema.fields)
+      const record = generateRecord(schema.fields, matchFieldFn)
       record._id = id
 
       for (const field of schema.fields) {
