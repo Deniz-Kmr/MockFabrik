@@ -7,6 +7,7 @@ import MySchemasPage from './pages/MySchemasPage'
 import MyProjectsPage from './pages/MyProjectsPage'
 import ProjectBuilderPage from './pages/ProjectBuilderPage'
 import ProjectResultPage from './pages/ProjectResultPage'
+import TemplateGalleryPage from './pages/TemplateGalleryPage'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
           <Route path="/my-projects" element={<MyProjectsPage />} />
           <Route path="/project-builder" element={<ProjectBuilderPage />} />
           <Route path="/project-result" element={<ProjectResultPage />} />
+          <Route path="/templates" element={<TemplateGalleryPage />} />
         </Route>
       </Routes>
     </HashRouter>
