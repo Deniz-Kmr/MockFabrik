@@ -95,13 +95,43 @@ const generators = {
   reference: (field) => `[REF:${field.refSchemaId ?? 'undefined'}]`,
 }
 
-export function generateField(field) {
+const rawGenerators = {
+  string: (field) => {
+    const len = faker.number.int({ min: field.minLength ?? 1, max: field.maxLength ?? 50 })
+    return faker.string.alphanumeric(len)
+  },
+  int: (field) => faker.number.int({ min: field.min ?? 0, max: field.max ?? 1000 }),
+  decimal: (field) => {
+    const val = faker.number.float({ min: field.min ?? 0, max: field.max ?? 10000, fractionDigits: field.precision ?? 2 })
+    return parseFloat(val.toFixed(field.precision ?? 2))
+  },
+  bool: () => faker.datatype.boolean(),
+  DateTime: (field) => {
+    const from = field.dateFrom ? new Date(field.dateFrom) : new Date('2020-01-01')
+    const to = field.dateTo ? new Date(field.dateTo) : new Date()
+    return faker.date.between({ from, to }).toISOString().split('T')[0]
+  },
+  guid: () => faker.string.uuid(),
+}
+
+export function generateCustomField(field, smartMatch) {
+  if (field.fillMode === 'raw' || !smartMatch || !smartMatch.matched) {
+    const gen = rawGenerators[field.primitiveType]
+    return gen ? gen(field) : null
+  }
+  return smartMatch.generator(field)
+}
+
+export function generateField(field, smartMatch) {
+  if (field.isCustom) {
+    return generateCustomField(field, smartMatch)
+  }
   const gen = generators[field.type]
   if (!gen) return null
   return gen(field)
 }
 
-export function generateRecord(fields) {
+export function generateRecord(fields, matchFieldFn) {
   const record = {}
 
   const nameField = fields.find((f) => f.type === 'name')
@@ -119,6 +149,9 @@ export function generateRecord(fields) {
 
     if (field.type === 'email' && firstName) {
       record[field.label] = faker.internet.email({ firstName, lastName })
+    } else if (field.isCustom) {
+      const smartMatch = matchFieldFn ? matchFieldFn(field.label, field.primitiveType) : null
+      record[field.label] = generateCustomField(field, smartMatch)
     } else {
       record[field.label] = generateField(field)
     }
@@ -127,6 +160,6 @@ export function generateRecord(fields) {
   return record
 }
 
-export function generateRecords(fields, count) {
-  return Array.from({ length: count }, () => generateRecord(fields))
+export function generateRecords(fields, count, matchFieldFn) {
+  return Array.from({ length: count }, () => generateRecord(fields, matchFieldFn))
 }

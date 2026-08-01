@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { generateRecords } from '../../utils/fakerGenerators'
+import { matchField } from '../../utils/smartFieldMatcher'
 
 const PREVIEW_COUNT = 3
 const TYPE_SPEED = 18
@@ -46,7 +47,7 @@ export default function LivePreview({ fields }) {
     }
 
     debounceRef.current = setTimeout(() => {
-      setRows(generateRecords(fields, PREVIEW_COUNT))
+      setRows(generateRecords(fields, PREVIEW_COUNT, matchField))
     }, DEBOUNCE_MS)
 
     return () => {
