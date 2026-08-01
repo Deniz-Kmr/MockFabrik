@@ -5,6 +5,7 @@ const navLinks = [
   { to: '/builder', label: 'Şema Oluşturucu' },
   { to: '/project-builder', label: 'Proje Oluşturucu' },
   { to: '/my-schemas', label: 'Şemalarım' },
+  { to: '/my-projects', label: 'Projelerim' },
 ]
 
 export default function Layout() {

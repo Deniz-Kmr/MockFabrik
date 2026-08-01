@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import SchemaBuilderPage from './pages/SchemaBuilderPage'
 import ResultPage from './pages/ResultPage'
 import MySchemasPage from './pages/MySchemasPage'
+import MyProjectsPage from './pages/MyProjectsPage'
 import ProjectBuilderPage from './pages/ProjectBuilderPage'
 import ProjectResultPage from './pages/ProjectResultPage'
 
@@ -16,6 +17,7 @@ function App() {
           <Route path="/builder" element={<SchemaBuilderPage />} />
           <Route path="/result" element={<ResultPage />} />
           <Route path="/my-schemas" element={<MySchemasPage />} />
+          <Route path="/my-projects" element={<MyProjectsPage />} />
           <Route path="/project-builder" element={<ProjectBuilderPage />} />
           <Route path="/project-result" element={<ProjectResultPage />} />
         </Route>
