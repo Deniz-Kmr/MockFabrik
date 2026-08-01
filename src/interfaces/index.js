@@ -104,3 +104,5 @@ export const FIELD_TYPES = [
 ]
 
 export const TEMPLATES = []
+
+export const PROJECT_TEMPLATES = []

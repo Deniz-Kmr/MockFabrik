@@ -4,6 +4,8 @@ import HomePage from './pages/HomePage'
 import SchemaBuilderPage from './pages/SchemaBuilderPage'
 import ResultPage from './pages/ResultPage'
 import MySchemasPage from './pages/MySchemasPage'
+import ProjectBuilderPage from './pages/ProjectBuilderPage'
+import ProjectResultPage from './pages/ProjectResultPage'
 
 function App() {
   return (
@@ -14,6 +16,8 @@ function App() {
           <Route path="/builder" element={<SchemaBuilderPage />} />
           <Route path="/result" element={<ResultPage />} />
           <Route path="/my-schemas" element={<MySchemasPage />} />
+          <Route path="/project-builder" element={<ProjectBuilderPage />} />
+          <Route path="/project-result" element={<ProjectResultPage />} />
         </Route>
       </Routes>
     </HashRouter>
