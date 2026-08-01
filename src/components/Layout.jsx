@@ -3,6 +3,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 const navLinks = [
   { to: '/', label: 'Ana Sayfa' },
   { to: '/builder', label: 'Şema Oluşturucu' },
+  { to: '/project-builder', label: 'Proje Oluşturucu' },
   { to: '/my-schemas', label: 'Şemalarım' },
 ]
 
