@@ -103,6 +103,45 @@ export const FIELD_TYPES = [
   },
 ]
 
+export const PRIMITIVE_TYPES = [
+  {
+    value: 'string',
+    label: 'String',
+    icon: 'Aa',
+    defaultConfig: { minLength: 1, maxLength: 50 },
+  },
+  {
+    value: 'int',
+    label: 'Int',
+    icon: '#',
+    defaultConfig: { min: 0, max: 1000 },
+  },
+  {
+    value: 'decimal',
+    label: 'Decimal',
+    icon: '#.#',
+    defaultConfig: { min: 0, max: 10000, precision: 2 },
+  },
+  {
+    value: 'bool',
+    label: 'Bool',
+    icon: '⊘',
+    defaultConfig: {},
+  },
+  {
+    value: 'DateTime',
+    label: 'DateTime',
+    icon: '📅',
+    defaultConfig: { dateFrom: null, dateTo: null },
+  },
+  {
+    value: 'guid',
+    label: 'GUID',
+    icon: '{}',
+    defaultConfig: {},
+  },
+]
+
 export const TEMPLATES = []
 
 export const PROJECT_TEMPLATES = []
