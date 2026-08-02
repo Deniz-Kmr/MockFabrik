@@ -167,7 +167,7 @@ export default function SchemaBuilderPage() {
                 Henüz alan eklenmedi.{' '}
                 <button
                   onClick={() => setIsTypeSelectorOpen(true)}
-                  className="text-accent hover:underline cursor-pointer"
+                  className="text-accent hover:underline cursor-pointer rounded focus-accent"
                 >
                   Alan ekle
                 </button>

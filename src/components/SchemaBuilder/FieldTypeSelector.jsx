@@ -15,7 +15,7 @@ export default function FieldTypeSelector({ onSelect, onAddCustomField }) {
       <button
         key={ft.type}
         onClick={() => onSelect?.(ft)}
-        className="flex items-center gap-2.5 rounded-lg bg-bg p-3 text-left border border-text-secondary/10 hover:border-accent hover:bg-accent/5 transition-colors duration-200 cursor-pointer"
+        className="flex items-center gap-2.5 rounded-lg bg-bg p-3 text-left border border-text-secondary/10 hover:border-accent hover:bg-accent/5 transition-colors duration-200 cursor-pointer focus-accent"
       >
         <span className="flex h-8 w-8 items-center justify-center rounded-md bg-panel text-sm font-mono text-accent-secondary">
           {ft.icon}
@@ -30,7 +30,7 @@ export default function FieldTypeSelector({ onSelect, onAddCustomField }) {
       <div className="flex border-b border-text-secondary/10">
         <button
           onClick={() => setTab('builtin')}
-          className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+          className={`px-4 py-2 text-sm font-medium transition-colors cursor-pointer focus-accent ${
             tab === 'builtin'
               ? 'text-accent border-b-2 border-accent'
               : 'text-text-secondary hover:text-text-primary'

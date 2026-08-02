@@ -54,7 +54,7 @@ export default function CustomFieldEditor({ onAdd }) {
             <button
               key={pt.value}
               onClick={() => setPrimitiveType(pt.value)}
-              className={`flex items-center gap-2 rounded-lg p-2.5 text-left border transition-colors duration-200 cursor-pointer ${
+              className={`flex items-center gap-2 rounded-lg p-2.5 text-left border transition-colors duration-200 cursor-pointer focus-accent ${
                 primitiveType === pt.value
                   ? 'border-accent bg-accent/10 text-accent'
                   : 'border-text-secondary/10 bg-bg text-text-secondary hover:border-accent/30 hover:text-text-primary'
@@ -70,7 +70,7 @@ export default function CustomFieldEditor({ onAdd }) {
       <button
         onClick={handleAdd}
         disabled={!label.trim()}
-        className="w-full rounded-lg bg-accent/10 border border-accent/30 px-4 py-2.5 text-sm font-medium text-accent hover:bg-accent/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        className="w-full rounded-lg bg-accent/10 border border-accent/30 px-4 py-2.5 text-sm font-medium text-accent hover:bg-accent/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-accent"
       >
         Özel Alan Ekle
       </button>

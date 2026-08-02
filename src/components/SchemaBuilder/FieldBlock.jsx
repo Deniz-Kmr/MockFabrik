@@ -222,7 +222,7 @@ export default function FieldBlock({ field, onDelete, onUpdate, schemas }) {
           )}
           <button
             onClick={() => onDelete(field.id)}
-            className="p-1 text-text-secondary hover:text-red-400 transition-colors cursor-pointer"
+            className="p-1 text-text-secondary hover:text-red-400 transition-colors cursor-pointer rounded focus-accent"
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
               <path d="M2 3.5h10M5.5 3.5V2a.5.5 0 01.5-.5h2a.5.5 0 01.5.5v1.5M11 3.5l-.5 8a1 1 0 01-1 1h-5a1 1 0 01-1-1L3 3.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
