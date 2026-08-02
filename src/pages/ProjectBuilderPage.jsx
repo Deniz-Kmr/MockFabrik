@@ -316,6 +316,7 @@ export default function ProjectBuilderPage() {
                             onDelete={handleDeleteField}
                             onUpdate={handleUpdateField}
                             schemas={otherSchemas}
+                            recordCount={activeSchema.recordCount}
                           />
                         ))}
                       </div>

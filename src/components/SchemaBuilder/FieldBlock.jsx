@@ -4,10 +4,11 @@ import { CSS } from '@dnd-kit/utilities'
 import { FIELD_TYPES, PRIMITIVE_TYPES } from '../../interfaces'
 import WeightedOptionEditor from './WeightedOptionEditor'
 import ReferenceFieldPicker from './ReferenceFieldPicker'
+import ManualValuesEditor from './ManualValuesEditor'
 import { FillModeToggle } from './FillModeToggle'
 import { matchField } from '../../utils/smartFieldMatcher'
 
-export default function FieldBlock({ field, onDelete, onUpdate, schemas }) {
+export default function FieldBlock({ field, onDelete, onUpdate, schemas, recordCount }) {
   const [isEditing, setIsEditing] = useState(false)
   const [editLabel, setEditLabel] = useState(field.label)
 
@@ -231,6 +232,12 @@ export default function FieldBlock({ field, onDelete, onUpdate, schemas }) {
           onChange={(refSchemaId) => onUpdate({ ...field, refSchemaId })}
         />
       )}
+
+      <ManualValuesEditor
+        manualValues={field.manualValues ?? []}
+        recordCount={recordCount}
+        onChange={(manualValues) => onUpdate({ ...field, manualValues })}
+      />
     </div>
   )
 }
