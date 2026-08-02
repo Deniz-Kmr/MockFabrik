@@ -73,19 +73,19 @@ export default function TemplateGalleryPage() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       <div>
-        <h1 className="font-heading text-2xl font-bold text-text-primary">Şablon Galerisi</h1>
+        <h1 className="font-heading text-3xl font-bold text-text-primary">Şablon Galerisi</h1>
         <p className="mt-1 text-sm text-text-secondary">
           Hazır şema ve proje şablonlarıyla hızlıca başlayın.
         </p>
       </div>
 
       <section>
-        <h2 className="font-heading text-lg font-semibold text-text-primary mb-4">
+        <h2 className="font-heading text-xl font-semibold text-text-primary mb-4">
           Tekil Şema Şablonları
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {TEMPLATES.map((tpl) => (
             <TemplateCard
               key={tpl.id}
@@ -99,10 +99,10 @@ export default function TemplateGalleryPage() {
       </section>
 
       <section>
-        <h2 className="font-heading text-lg font-semibold text-text-primary mb-4">
+        <h2 className="font-heading text-xl font-semibold text-text-primary mb-4">
           Proje Şablonları
         </h2>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {PROJECT_TEMPLATES.map((tpl) => (
             <TemplateCard
               key={tpl.id}

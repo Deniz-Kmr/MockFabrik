@@ -36,7 +36,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
           <h2 className="text-lg font-heading font-semibold text-text-primary">{title}</h2>
           <button
             onClick={onClose}
-            className="text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+            className="text-text-secondary hover:text-text-primary transition-colors cursor-pointer focus-accent rounded-md"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
               <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />

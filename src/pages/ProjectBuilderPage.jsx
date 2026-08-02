@@ -213,7 +213,7 @@ export default function ProjectBuilderPage() {
   const otherSchemas = schemas.filter((s) => s.id !== activeSchemaId)
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ProjectForm
         projectName={projectName}
         onNameChange={setProjectName}
@@ -233,7 +233,7 @@ export default function ProjectBuilderPage() {
               <button
                 key={s.id}
                 onClick={() => setActiveSchemaId(s.id)}
-                className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer focus-accent ${
                   s.id === activeSchemaId
                     ? 'bg-accent/10 text-accent border border-accent/30'
                     : 'bg-panel text-text-secondary border border-text-secondary/10 hover:text-text-primary hover:border-text-secondary/30'

@@ -57,28 +57,28 @@ export default function HomePage() {
     .slice(0, 3)
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       <section className="text-center pt-8">
-        <h1 className="font-heading text-4xl font-bold text-text-primary">
+        <h1 className="font-heading text-3xl font-bold text-text-primary">
           Mock<span className="text-accent">Fabrik</span>
         </h1>
-        <p className="mt-3 text-lg text-text-secondary max-w-xl mx-auto">
+        <p className="mt-3 text-sm text-text-secondary max-w-xl mx-auto">
           Şema tanımla, gerçekçi sahte veri üret, JSON/CSV/SQL olarak dışa aktar.
         </p>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {entryCards.map((card) => (
           <Link
             key={card.to}
             to={card.to}
-            className="group rounded-xl bg-panel p-6 glow-card flex flex-col gap-4"
+            className={`group rounded-xl bg-panel p-5 glow-card focus-accent flex flex-col gap-4 ${card.accent ? 'ring-1 ring-accent/20' : ''}`}
           >
             <div className={`${card.accent ? 'text-accent' : 'text-accent-secondary'}`}>
               {card.icon}
             </div>
             <div>
-              <h2 className="font-heading text-xl font-semibold text-text-primary group-hover:text-accent transition-colors duration-200">
+              <h2 className="font-heading text-lg font-medium text-text-primary group-hover:text-accent transition-colors duration-200">
                 {card.title}
               </h2>
               <p className="mt-1.5 text-sm text-text-secondary">{card.description}</p>
@@ -89,7 +89,7 @@ export default function HomePage() {
 
       <section>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-heading text-lg font-semibold text-text-primary">
+          <h2 className="font-heading text-xl font-semibold text-text-primary">
             Kayıtlı Şemalar
           </h2>
           <Button variant="ghost" size="sm" to="/my-schemas">
@@ -100,14 +100,14 @@ export default function HomePage() {
         {recentSchemas.length === 0 ? (
           <p className="text-sm text-text-secondary">Henüz kayıtlı şema yok.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {recentSchemas.map((schema) => (
               <Link
                 key={schema.id}
                 to={`/builder?id=${schema.id}`}
-                className="rounded-xl bg-panel p-5 border border-text-secondary/10 hover:border-text-secondary/25 transition-colors duration-200"
+                className="rounded-xl bg-panel p-5 glow-card focus-accent animate-card-in"
               >
-                <h3 className="font-heading font-semibold text-text-primary">{schema.name}</h3>
+                <h3 className="font-heading text-lg font-medium text-text-primary">{schema.name}</h3>
                 <div className="mt-3 flex items-center gap-4 text-xs text-text-secondary font-mono">
                   <span>{schema.fields.length} alan</span>
                   <span className="w-px h-3 bg-text-secondary/30" />
@@ -121,7 +121,7 @@ export default function HomePage() {
 
       <section>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-heading text-lg font-semibold text-text-primary">
+          <h2 className="font-heading text-xl font-semibold text-text-primary">
             Kayıtlı Projeler
           </h2>
           <Button variant="ghost" size="sm" to="/my-projects">
@@ -132,14 +132,14 @@ export default function HomePage() {
         {recentProjects.length === 0 ? (
           <p className="text-sm text-text-secondary">Henüz kayıtlı proje yok.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {recentProjects.map((project) => (
               <Link
                 key={project.id}
                 to={`/project-builder?id=${project.id}`}
-                className="rounded-xl bg-panel p-5 border border-text-secondary/10 hover:border-text-secondary/25 transition-colors duration-200"
+                className="rounded-xl bg-panel p-5 glow-card focus-accent animate-card-in"
               >
-                <h3 className="font-heading font-semibold text-text-primary">{project.name}</h3>
+                <h3 className="font-heading text-lg font-medium text-text-primary">{project.name}</h3>
                 <div className="mt-3 flex items-center gap-4 text-xs text-text-secondary font-mono">
                   <span>{project.schemas.length} şema</span>
                   <span className="w-px h-3 bg-text-secondary/30" />

@@ -2,7 +2,7 @@ import Button from '../ui/Button'
 
 export default function TemplateCard({ name, description, meta, onUse }) {
   return (
-    <div className="rounded-xl bg-panel p-6 border border-text-secondary/10 hover:border-accent/30 transition-colors duration-200 flex flex-col gap-4">
+    <div className="rounded-xl bg-panel p-5 glow-card flex flex-col gap-4">
       <div>
         <h3 className="font-heading text-lg font-semibold text-text-primary">{name}</h3>
         <p className="mt-1.5 text-sm text-text-secondary leading-relaxed">{description}</p>

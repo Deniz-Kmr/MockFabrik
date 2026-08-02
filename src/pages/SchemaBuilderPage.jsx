@@ -127,14 +127,14 @@ export default function SchemaBuilderPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
           <input
             type="text"
             value={schemaName}
             onChange={(e) => setSchemaName(e.target.value)}
-            className="bg-transparent font-heading text-2xl font-bold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors"
+            className="bg-transparent font-heading text-3xl font-bold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors"
           />
           <p className="mt-1 text-sm text-text-secondary">Alanları ekle, sırala ve önizle.</p>
         </div>
