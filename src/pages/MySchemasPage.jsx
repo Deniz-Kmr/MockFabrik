@@ -94,7 +94,7 @@ export default function MySchemasPage() {
               onClick={handleDelete}
               className="rounded-lg px-4 py-2 text-sm font-medium bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors cursor-pointer focus-accent"
             >
-              Sil
+              Şemayı Sil
             </button>
           </div>
         </div>

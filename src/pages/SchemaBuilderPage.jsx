@@ -143,7 +143,7 @@ export default function SchemaBuilderPage() {
             + Alan Ekle
           </Button>
           <Button variant="ghost" size="sm" onClick={handleSave} disabled={fields.length === 0}>
-            {editId ? 'Güncelle' : 'Kaydet'}
+            {editId ? 'Şemayı Güncelle' : 'Şemayı Kaydet'}
           </Button>
           <Button size="sm" onClick={handleGenerate} disabled={fields.length === 0}>
             Üret

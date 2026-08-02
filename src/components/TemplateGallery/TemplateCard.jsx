@@ -20,7 +20,7 @@ export default function TemplateCard({ name, description, meta, onUse }) {
         </div>
       )}
       <div className="mt-auto pt-2">
-        <Button size="sm" onClick={onUse}>Kullan</Button>
+        <Button size="sm" onClick={onUse}>Şablonu Kullan</Button>
       </div>
     </div>
   )
