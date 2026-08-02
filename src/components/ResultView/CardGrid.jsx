@@ -38,7 +38,7 @@ export default function CardGrid({ records, fields }) {
               return (
                 <div key={label} className="flex items-start justify-between gap-2">
                   <span className="text-xs text-text-secondary shrink-0">{label}</span>
-                  <span className="text-sm font-mono text-text-primary text-right truncate max-w-[60%]">
+                  <span className="text-sm font-mono text-text-primary text-right whitespace-nowrap overflow-x-auto max-w-[65%] scrollbar-thin">
                     {isBool ? (val ? 'Evet' : 'Hayır') : String(val ?? '')}
                   </span>
                 </div>
