@@ -18,7 +18,7 @@ export default function ProjectForm({ projectName, onNameChange, onAddSchema }) 
           type="text"
           value={projectName}
           onChange={(e) => onNameChange(e.target.value)}
-          className="bg-transparent font-heading text-2xl font-bold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors w-full"
+          className="bg-transparent font-heading text-3xl font-bold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors w-full"
           placeholder="Proje Adı"
         />
         <p className="mt-1 text-sm text-text-secondary">

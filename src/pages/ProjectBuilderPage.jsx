@@ -213,7 +213,7 @@ export default function ProjectBuilderPage() {
   const otherSchemas = schemas.filter((s) => s.id !== activeSchemaId)
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ProjectForm
         projectName={projectName}
         onNameChange={setProjectName}
@@ -233,7 +233,7 @@ export default function ProjectBuilderPage() {
               <button
                 key={s.id}
                 onClick={() => setActiveSchemaId(s.id)}
-                className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer focus-accent ${
                   s.id === activeSchemaId
                     ? 'bg-accent/10 text-accent border border-accent/30'
                     : 'bg-panel text-text-secondary border border-text-secondary/10 hover:text-text-primary hover:border-text-secondary/30'
@@ -246,10 +246,11 @@ export default function ProjectBuilderPage() {
           </div>
 
           {warnings.length > 0 && (
-            <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/5 px-4 py-3">
+            <div className="rounded-xl border border-yellow-500/30 bg-yellow-500/5 px-4 py-3">
               <div className="flex items-start gap-2">
                 <span className="text-yellow-500 mt-0.5 shrink-0">⚠</span>
                 <div className="space-y-1">
+                  <p className="text-xs font-medium text-yellow-300">Üretim Sırası Uyarısı</p>
                   {warnings.map((w, i) => (
                     <p key={i} className="text-xs text-yellow-200/80">{w.message}</p>
                   ))}
@@ -278,7 +279,7 @@ export default function ProjectBuilderPage() {
                     </Button>
                     <button
                       onClick={() => handleDeleteSchema(activeSchemaId)}
-                      className="p-1.5 text-text-secondary hover:text-red-400 transition-colors cursor-pointer"
+                      className="p-1.5 text-text-secondary hover:text-red-400 transition-colors cursor-pointer rounded focus-accent"
                       title="Şemayı sil"
                     >
                       <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
@@ -294,7 +295,7 @@ export default function ProjectBuilderPage() {
                       Bu şemada henüz alan yok.{' '}
                       <button
                         onClick={() => setIsTypeSelectorOpen(true)}
-                        className="text-accent hover:underline cursor-pointer"
+                        className="text-accent hover:underline cursor-pointer rounded focus-accent"
                       >
                         Alan ekle
                       </button>
@@ -345,7 +346,7 @@ export default function ProjectBuilderPage() {
 
           <div className="flex justify-end gap-3 pt-4 border-t border-text-secondary/10">
             <Button variant="ghost" onClick={handleSave}>
-              {editId ? 'Güncelle' : 'Kaydet'}
+              {editId ? 'Projeyi Güncelle' : 'Projeyi Kaydet'}
             </Button>
             <Button onClick={handleGenerate}>
               Tüm Şemaları Üret
