@@ -21,16 +21,6 @@ export function FillModeToggle({ fillMode, onChange }) {
       >
         Ham
       </button>
-      <button
-        onClick={() => onChange('fixed')}
-        className={`px-2.5 py-1 text-xs font-mono rounded transition-colors duration-200 cursor-pointer focus-accent ${
-          fillMode === 'fixed'
-            ? 'bg-purple-500/15 text-purple-400'
-            : 'text-text-secondary hover:text-text-primary'
-        }`}
-      >
-        Sabit
-      </button>
     </div>
   )
 }
