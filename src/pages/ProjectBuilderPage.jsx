@@ -279,7 +279,7 @@ export default function ProjectBuilderPage() {
                     </Button>
                     <button
                       onClick={() => handleDeleteSchema(activeSchemaId)}
-                      className="p-1.5 text-text-secondary hover:text-red-400 transition-colors cursor-pointer"
+                      className="p-1.5 text-text-secondary hover:text-red-400 transition-colors cursor-pointer rounded focus-accent"
                       title="Şemayı sil"
                     >
                       <svg width="16" height="16" viewBox="0 0 14 14" fill="none">
@@ -295,7 +295,7 @@ export default function ProjectBuilderPage() {
                       Bu şemada henüz alan yok.{' '}
                       <button
                         onClick={() => setIsTypeSelectorOpen(true)}
-                        className="text-accent hover:underline cursor-pointer"
+                        className="text-accent hover:underline cursor-pointer rounded focus-accent"
                       >
                         Alan ekle
                       </button>
