@@ -32,10 +32,10 @@ export default function ProjectResultPage() {
   const totalRecords = Object.values(results).reduce((sum, r) => sum + r.length, 0)
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-text-primary">{projectName}</h1>
+          <h1 className="font-heading text-3xl font-bold text-text-primary">{projectName}</h1>
           <p className="mt-1 text-sm text-text-secondary">
             {schemas.length} şema &middot; {totalRecords} toplam kayıt
           </p>
@@ -63,7 +63,7 @@ export default function ProjectResultPage() {
           <button
             key={s.id}
             onClick={() => setActiveSchemaId(s.id)}
-            className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+            className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer focus-accent ${
               s.id === activeSchemaId
                 ? 'bg-accent/10 text-accent border border-accent/30'
                 : 'bg-panel text-text-secondary border border-text-secondary/10 hover:text-text-primary hover:border-text-secondary/30'
@@ -78,7 +78,7 @@ export default function ProjectResultPage() {
       {activeSchema && activeRecords.length > 0 && (
         <div>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-heading text-lg font-semibold text-text-primary">{activeSchema.name}</h2>
+            <h2 className="font-heading text-xl font-semibold text-text-primary">{activeSchema.name}</h2>
             <span className="text-xs font-mono text-text-secondary">{activeRecords.length} kayıt</span>
           </div>
           <CardGrid records={activeRecords} fields={activeSchema.fields} />

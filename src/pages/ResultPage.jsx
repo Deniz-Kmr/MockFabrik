@@ -30,10 +30,10 @@ export default function ResultPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-text-primary">{schemaName}</h1>
+          <h1 className="font-heading text-3xl font-bold text-text-primary">{schemaName}</h1>
           <p className="mt-1 text-sm text-text-secondary">
             {records.length} kayıt &middot; {fields.length} alan
           </p>
@@ -50,7 +50,7 @@ export default function ResultPage() {
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className={`px-4 py-2.5 text-sm font-medium transition-colors duration-200 border-b-2 -mb-px cursor-pointer ${
+            className={`px-4 py-2.5 text-sm font-medium transition-colors duration-200 border-b-2 -mb-px cursor-pointer focus-accent ${
               activeTab === tab.key
                 ? 'border-accent text-accent'
                 : 'border-transparent text-text-secondary hover:text-text-primary'
