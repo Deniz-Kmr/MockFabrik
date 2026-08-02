@@ -115,9 +115,6 @@ const rawGenerators = {
 }
 
 export function generateCustomField(field, smartMatch) {
-  if (field.fillMode === 'fixed') {
-    return field.fixedValue ?? ''
-  }
   if (field.fillMode === 'raw' || !smartMatch || !smartMatch.matched) {
     const gen = rawGenerators[field.primitiveType]
     return gen ? gen(field) : null
