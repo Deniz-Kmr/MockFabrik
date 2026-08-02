@@ -140,8 +140,9 @@ export function generateRecord(fields, matchFieldFn, recordIndex) {
 
   if (nameField) {
     const manuals = nameField.manualValues ?? []
-    if (recordIndex != null && recordIndex < manuals.length) {
-      record[nameField.label] = manuals[recordIndex]
+    const applyAll = nameField.applyManualToAll && manuals.length > 0
+    if (recordIndex != null && (applyAll || recordIndex < manuals.length)) {
+      record[nameField.label] = manuals[recordIndex % manuals.length]
     } else {
       firstName = faker.person.firstName()
       lastName = faker.person.lastName()
@@ -153,8 +154,9 @@ export function generateRecord(fields, matchFieldFn, recordIndex) {
     if (field.type === 'name') continue
 
     const manuals = field.manualValues ?? []
-    if (recordIndex != null && recordIndex < manuals.length) {
-      record[field.label] = manuals[recordIndex]
+    const applyAll = field.applyManualToAll && manuals.length > 0
+    if (recordIndex != null && (applyAll || recordIndex < manuals.length)) {
+      record[field.label] = manuals[recordIndex % manuals.length]
       continue
     }
 

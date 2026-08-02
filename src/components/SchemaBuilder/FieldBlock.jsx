@@ -237,6 +237,8 @@ export default function FieldBlock({ field, onDelete, onUpdate, schemas, recordC
         manualValues={field.manualValues ?? []}
         recordCount={recordCount}
         onChange={(manualValues) => onUpdate({ ...field, manualValues })}
+        applyToAll={field.applyManualToAll ?? false}
+        onApplyToAllChange={(val) => onUpdate({ ...field, applyManualToAll: val })}
       />
     </div>
   )
