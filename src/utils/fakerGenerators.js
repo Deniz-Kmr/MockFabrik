@@ -131,7 +131,7 @@ export function generateField(field, smartMatch) {
   return gen(field)
 }
 
-export function generateRecord(fields, matchFieldFn) {
+export function generateRecord(fields, matchFieldFn, recordIndex) {
   const record = {}
 
   const nameField = fields.find((f) => f.type === 'name')
@@ -139,13 +139,24 @@ export function generateRecord(fields, matchFieldFn) {
   let lastName = null
 
   if (nameField) {
-    firstName = faker.person.firstName()
-    lastName = faker.person.lastName()
-    record[nameField.label] = `${firstName} ${lastName}`
+    const manuals = nameField.manualValues ?? []
+    if (recordIndex != null && recordIndex < manuals.length) {
+      record[nameField.label] = manuals[recordIndex]
+    } else {
+      firstName = faker.person.firstName()
+      lastName = faker.person.lastName()
+      record[nameField.label] = `${firstName} ${lastName}`
+    }
   }
 
   for (const field of fields) {
     if (field.type === 'name') continue
+
+    const manuals = field.manualValues ?? []
+    if (recordIndex != null && recordIndex < manuals.length) {
+      record[field.label] = manuals[recordIndex]
+      continue
+    }
 
     if (field.type === 'email' && firstName) {
       record[field.label] = faker.internet.email({ firstName, lastName })
@@ -161,5 +172,5 @@ export function generateRecord(fields, matchFieldFn) {
 }
 
 export function generateRecords(fields, count, matchFieldFn) {
-  return Array.from({ length: count }, () => generateRecord(fields, matchFieldFn))
+  return Array.from({ length: count }, (_, i) => generateRecord(fields, matchFieldFn, i))
 }
