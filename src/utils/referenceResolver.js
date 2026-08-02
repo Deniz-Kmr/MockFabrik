@@ -82,8 +82,9 @@ export function generateProjectData(schemas, generationOrder, matchFieldFn) {
         if (field.type !== 'reference' || !field.refSchemaId) continue
 
         const manuals = field.manualValues ?? []
-        if (i < manuals.length) {
-          record[field.label] = manuals[i]
+        const applyAll = field.applyManualToAll && manuals.length > 0
+        if (applyAll || i < manuals.length) {
+          record[field.label] = manuals[i % manuals.length]
         } else {
           const pool = idPool[field.refSchemaId]
           if (pool && pool.length > 0) {
