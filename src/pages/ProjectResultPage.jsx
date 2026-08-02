@@ -16,7 +16,8 @@ export default function ProjectResultPage() {
   if (!results || !schemas) {
     return (
       <div className="text-center py-16">
-        <p className="text-text-secondary mb-4">Henüz üretilmiş veri yok.</p>
+        <p className="text-sm font-medium text-text-primary mb-1">Henüz üretilmiş veri yok</p>
+        <p className="text-sm text-text-secondary mb-4">Önce bir proje oluşturup veri üretin.</p>
         <Button to="/project-builder">Proje Oluştur</Button>
       </div>
     )
@@ -46,10 +47,11 @@ export default function ProjectResultPage() {
       </div>
 
       {warnings && warnings.length > 0 && (
-        <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/5 px-4 py-3">
+        <div className="rounded-xl border border-yellow-500/30 bg-yellow-500/5 px-4 py-3">
           <div className="flex items-start gap-2">
             <span className="text-yellow-500 mt-0.5 shrink-0">⚠</span>
             <div className="space-y-1">
+              <p className="text-xs font-medium text-yellow-300">Üretim Sırası Uyarısı</p>
               {warnings.map((w, i) => (
                 <p key={i} className="text-xs text-yellow-200/80">{w.message}</p>
               ))}

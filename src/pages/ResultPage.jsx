@@ -23,7 +23,8 @@ export default function ResultPage() {
   if (!records || !fields) {
     return (
       <div className="text-center py-16">
-        <p className="text-text-secondary mb-4">Henüz üretilmiş veri yok.</p>
+        <p className="text-sm font-medium text-text-primary mb-1">Henüz üretilmiş veri yok</p>
+        <p className="text-sm text-text-secondary mb-4">Önce bir şema oluşturup veri üretin.</p>
         <Button to="/builder">Şema Oluştur</Button>
       </div>
     )

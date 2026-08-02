@@ -98,7 +98,18 @@ export default function HomePage() {
         </div>
 
         {recentSchemas.length === 0 ? (
-          <p className="text-sm text-text-secondary">Henüz kayıtlı şema yok.</p>
+          <div className="rounded-xl border border-dashed border-text-secondary/20 bg-panel p-8 text-center">
+            <p className="text-sm text-text-secondary">
+              Henüz kayıtlı şema yok.{' '}
+              <Link to="/builder" className="text-accent hover:underline">
+                Yeni şema oluştur
+              </Link>{' '}
+              veya{' '}
+              <Link to="/templates" className="text-accent hover:underline">
+                şablonlardan başla
+              </Link>.
+            </p>
+          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {recentSchemas.map((schema) => (
@@ -130,7 +141,18 @@ export default function HomePage() {
         </div>
 
         {recentProjects.length === 0 ? (
-          <p className="text-sm text-text-secondary">Henüz kayıtlı proje yok.</p>
+          <div className="rounded-xl border border-dashed border-text-secondary/20 bg-panel p-8 text-center">
+            <p className="text-sm text-text-secondary">
+              Henüz kayıtlı proje yok.{' '}
+              <Link to="/project-builder" className="text-accent hover:underline">
+                Yeni proje oluştur
+              </Link>{' '}
+              veya{' '}
+              <Link to="/templates" className="text-accent hover:underline">
+                şablonlardan başla
+              </Link>.
+            </p>
+          </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {recentProjects.map((project) => (

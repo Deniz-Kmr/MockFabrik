@@ -84,7 +84,7 @@ export default function MySchemasPage() {
       >
         <div className="space-y-4">
           <p className="text-sm text-text-secondary">
-            Bu şemayı kalıcı olarak silmek istediğinize emin misiniz?
+            Bu şema kalıcı olarak silinecek ve geri alınamaz. Devam etmek istiyor musunuz?
           </p>
           <div className="flex justify-end gap-3">
             <Button variant="ghost" size="sm" onClick={() => setDeleteTarget(null)}>
