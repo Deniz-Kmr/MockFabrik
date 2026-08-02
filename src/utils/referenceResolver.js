@@ -27,7 +27,7 @@ export function validateGenerationOrder(schemas, generationOrder) {
           schemaName: schema.name,
           fieldLabel: field.label,
           refSchemaId: field.refSchemaId,
-          message: `"${schema.name}" şemasındaki "${field.label}" alanı var olmayan bir şemaya referans veriyor.`,
+          message: `"${schema.name}" → "${field.label}": Referans verilen şema bulunamadı. Şemanın silinmediğinden emin olun.`,
         })
         continue
       }
@@ -47,8 +47,8 @@ export function validateGenerationOrder(schemas, generationOrder) {
           refSchemaId: field.refSchemaId,
           refSchemaName: refSchema.name,
           message: isCyclic
-            ? `"${schema.name}" ve "${refSchema.name}" arasında döngüsel referans var. "${field.label}" alanı boş kalacak.`
-            : `"${schema.name}" şemasındaki "${field.label}" alanı "${refSchema.name}" şemasına referans veriyor, ancak "${refSchema.name}" üretim sırasında daha önce gelmiyor. Bu alan boş kalacak.`,
+            ? `"${schema.name}" ↔ "${refSchema.name}": Döngüsel referans — "${field.label}" alanı boş kalacak.`
+            : `"${schema.name}" → "${field.label}": Bu alan "${refSchema.name}" şemasına referans veriyor ama "${refSchema.name}" üretim sırasında daha önce gelmiyor. Üretim sırasını kontrol edin veya bu alan boş kalacak.`,
         })
       }
     }

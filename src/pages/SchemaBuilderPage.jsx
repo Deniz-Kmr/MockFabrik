@@ -127,14 +127,14 @@ export default function SchemaBuilderPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
           <input
             type="text"
             value={schemaName}
             onChange={(e) => setSchemaName(e.target.value)}
-            className="bg-transparent font-heading text-2xl font-bold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors"
+            className="bg-transparent font-heading text-3xl font-bold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors"
           />
           <p className="mt-1 text-sm text-text-secondary">Alanları ekle, sırala ve önizle.</p>
         </div>
@@ -143,7 +143,7 @@ export default function SchemaBuilderPage() {
             + Alan Ekle
           </Button>
           <Button variant="ghost" size="sm" onClick={handleSave} disabled={fields.length === 0}>
-            {editId ? 'Güncelle' : 'Kaydet'}
+            {editId ? 'Şemayı Güncelle' : 'Şemayı Kaydet'}
           </Button>
           <Button size="sm" onClick={handleGenerate} disabled={fields.length === 0}>
             Üret
@@ -167,7 +167,7 @@ export default function SchemaBuilderPage() {
                 Henüz alan eklenmedi.{' '}
                 <button
                   onClick={() => setIsTypeSelectorOpen(true)}
-                  className="text-accent hover:underline cursor-pointer"
+                  className="text-accent hover:underline cursor-pointer rounded focus-accent"
                 >
                   Alan ekle
                 </button>

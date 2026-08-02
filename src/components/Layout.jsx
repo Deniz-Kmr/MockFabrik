@@ -29,7 +29,7 @@ export default function Layout() {
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 ${
+                  `rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 focus-accent ${
                     isActive
                       ? 'bg-accent/10 text-accent'
                       : 'text-text-secondary hover:text-text-primary'

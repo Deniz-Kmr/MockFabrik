@@ -67,7 +67,7 @@ export default function WeightedOptionEditor({ options, onChange }) {
           />
           <button
             onClick={() => handleRemove(i)}
-            className="p-1 text-text-secondary hover:text-red-400 transition-colors cursor-pointer"
+            className="p-1 text-text-secondary hover:text-red-400 transition-colors cursor-pointer rounded focus-accent"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
               <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -87,7 +87,7 @@ export default function WeightedOptionEditor({ options, onChange }) {
         />
         <button
           onClick={handleAdd}
-          className="px-2 py-1 text-xs font-mono text-accent hover:text-accent/80 transition-colors cursor-pointer"
+          className="px-2 py-1 text-xs font-mono text-accent hover:text-accent/80 transition-colors cursor-pointer rounded focus-accent"
         >
           + Ekle
         </button>

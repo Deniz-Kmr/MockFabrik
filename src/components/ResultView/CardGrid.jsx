@@ -8,11 +8,11 @@ export default function CardGrid({ records, fields }) {
     .map((f) => f.label)
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {records.map((record, i) => (
         <div
           key={i}
-          className="rounded-xl bg-panel border border-text-secondary/10 p-5 hover:border-text-secondary/25 transition-all duration-300 animate-card-in"
+          className="rounded-xl bg-panel p-5 glow-card animate-card-in"
           style={{ animationDelay: `${Math.min(i * 50, 500)}ms` }}
         >
           {(avatarField || nameField) && (
