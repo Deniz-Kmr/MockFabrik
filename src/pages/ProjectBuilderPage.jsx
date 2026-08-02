@@ -346,7 +346,7 @@ export default function ProjectBuilderPage() {
 
           <div className="flex justify-end gap-3 pt-4 border-t border-text-secondary/10">
             <Button variant="ghost" onClick={handleSave}>
-              {editId ? 'Güncelle' : 'Kaydet'}
+              {editId ? 'Projeyi Güncelle' : 'Projeyi Kaydet'}
             </Button>
             <Button onClick={handleGenerate}>
               Tüm Şemaları Üret
