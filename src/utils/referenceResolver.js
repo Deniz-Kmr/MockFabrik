@@ -75,17 +75,22 @@ export function generateProjectData(schemas, generationOrder, matchFieldFn) {
       const id = faker.string.uuid()
       ids.push(id)
 
-      const record = generateRecord(schema.fields, matchFieldFn)
+      const record = generateRecord(schema.fields, matchFieldFn, i)
       record._id = id
 
       for (const field of schema.fields) {
         if (field.type !== 'reference' || !field.refSchemaId) continue
 
-        const pool = idPool[field.refSchemaId]
-        if (pool && pool.length > 0) {
-          record[field.label] = pool[Math.floor(Math.random() * pool.length)]
+        const manuals = field.manualValues ?? []
+        if (i < manuals.length) {
+          record[field.label] = manuals[i]
         } else {
-          record[field.label] = null
+          const pool = idPool[field.refSchemaId]
+          if (pool && pool.length > 0) {
+            record[field.label] = pool[Math.floor(Math.random() * pool.length)]
+          } else {
+            record[field.label] = null
+          }
         }
       }
 
