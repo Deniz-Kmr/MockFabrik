@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/ui/Button'
+import useSchemas from '../hooks/useSchemas'
+import useProjects from '../hooks/useProjects'
 
 const entryCards = [
   {
@@ -42,13 +44,18 @@ const entryCards = [
   },
 ]
 
-const placeholderSchemas = [
-  { id: 1, name: 'Kullanıcı Profili', fieldCount: 5, recordCount: 50 },
-  { id: 2, name: 'Ürün Kataloğu', fieldCount: 8, recordCount: 100 },
-  { id: 3, name: 'Blog Yazısı', fieldCount: 4, recordCount: 25 },
-]
-
 export default function HomePage() {
+  const { schemas } = useSchemas()
+  const { projects } = useProjects()
+
+  const recentSchemas = [...schemas]
+    .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+    .slice(0, 3)
+
+  const recentProjects = [...projects]
+    .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+    .slice(0, 3)
+
   return (
     <div className="space-y-12">
       <section className="text-center pt-8">
@@ -90,21 +97,60 @@ export default function HomePage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {placeholderSchemas.map((schema) => (
-            <div
-              key={schema.id}
-              className="rounded-xl bg-panel p-5 border border-text-secondary/10 hover:border-text-secondary/25 transition-colors duration-200"
-            >
-              <h3 className="font-heading font-semibold text-text-primary">{schema.name}</h3>
-              <div className="mt-3 flex items-center gap-4 text-xs text-text-secondary font-mono">
-                <span>{schema.fieldCount} alan</span>
-                <span className="w-px h-3 bg-text-secondary/30" />
-                <span>{schema.recordCount} kayıt</span>
-              </div>
-            </div>
-          ))}
+        {recentSchemas.length === 0 ? (
+          <p className="text-sm text-text-secondary">Henüz kayıtlı şema yok.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {recentSchemas.map((schema) => (
+              <Link
+                key={schema.id}
+                to={`/builder?id=${schema.id}`}
+                className="rounded-xl bg-panel p-5 border border-text-secondary/10 hover:border-text-secondary/25 transition-colors duration-200"
+              >
+                <h3 className="font-heading font-semibold text-text-primary">{schema.name}</h3>
+                <div className="mt-3 flex items-center gap-4 text-xs text-text-secondary font-mono">
+                  <span>{schema.fields.length} alan</span>
+                  <span className="w-px h-3 bg-text-secondary/30" />
+                  <span>{schema.recordCount} kayıt</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-heading text-lg font-semibold text-text-primary">
+            Kayıtlı Projeler
+          </h2>
+          <Button variant="ghost" size="sm" to="/my-projects">
+            Tümünü Gör
+          </Button>
         </div>
+
+        {recentProjects.length === 0 ? (
+          <p className="text-sm text-text-secondary">Henüz kayıtlı proje yok.</p>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {recentProjects.map((project) => (
+              <Link
+                key={project.id}
+                to={`/project-builder?id=${project.id}`}
+                className="rounded-xl bg-panel p-5 border border-text-secondary/10 hover:border-text-secondary/25 transition-colors duration-200"
+              >
+                <h3 className="font-heading font-semibold text-text-primary">{project.name}</h3>
+                <div className="mt-3 flex items-center gap-4 text-xs text-text-secondary font-mono">
+                  <span>{project.schemas.length} şema</span>
+                  <span className="w-px h-3 bg-text-secondary/30" />
+                  <span>
+                    {project.schemas.reduce((sum, s) => sum + s.fields.length, 0)} alan
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   )

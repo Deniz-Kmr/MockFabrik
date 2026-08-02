@@ -1,5 +1,5 @@
-import { useState, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useState, useMemo, useEffect } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   DndContext,
   closestCenter,
@@ -23,6 +23,7 @@ import { BulkFillModeToggle } from '../components/SchemaBuilder/FillModeToggle'
 import Button from '../components/ui/Button'
 import Modal from '../components/ui/Modal'
 import Slider from '../components/ui/Slider'
+import useProjects from '../hooks/useProjects'
 import { validateGenerationOrder, generateProjectData } from '../utils/referenceResolver'
 import { matchField } from '../utils/smartFieldMatcher'
 
@@ -44,11 +45,30 @@ function createSchemaId() {
 
 export default function ProjectBuilderPage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const editId = searchParams.get('id')
+
+  const { getProject, createProject, updateProject } = useProjects()
+
   const [projectName, setProjectName] = useState('Yeni Proje')
   const [schemas, setSchemas] = useState([])
   const [generationOrder, setGenerationOrder] = useState([])
   const [activeSchemaId, setActiveSchemaId] = useState(null)
   const [isTypeSelectorOpen, setIsTypeSelectorOpen] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    if (editId && !loaded) {
+      const existing = getProject(editId)
+      if (existing) {
+        setProjectName(existing.name)
+        setSchemas(existing.schemas)
+        setGenerationOrder(existing.generationOrder)
+        setActiveSchemaId(existing.schemas[0]?.id ?? null)
+      }
+      setLoaded(true)
+    }
+  }, [editId, loaded, getProject])
 
   const activeSchema = schemas.find((s) => s.id === activeSchemaId) ?? null
 
@@ -160,6 +180,16 @@ export default function ProjectBuilderPage() {
     setSchemas((prev) =>
       prev.map((s) => (s.id === activeSchemaId ? { ...s, recordCount: count } : s))
     )
+  }
+
+  function handleSave() {
+    if (schemas.length === 0) return
+    if (editId) {
+      updateProject(editId, { name: projectName, schemas, generationOrder })
+    } else {
+      createProject({ name: projectName, schemas, generationOrder })
+    }
+    navigate('/my-projects')
   }
 
   function handleGenerate() {
@@ -313,7 +343,10 @@ export default function ProjectBuilderPage() {
             </div>
           )}
 
-          <div className="flex justify-end pt-4 border-t border-text-secondary/10">
+          <div className="flex justify-end gap-3 pt-4 border-t border-text-secondary/10">
+            <Button variant="ghost" onClick={handleSave}>
+              {editId ? 'Güncelle' : 'Kaydet'}
+            </Button>
             <Button onClick={handleGenerate}>
               Tüm Şemaları Üret
             </Button>
