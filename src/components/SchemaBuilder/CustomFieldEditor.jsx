@@ -18,6 +18,7 @@ export default function CustomFieldEditor({ onAdd }) {
       isCustom: true,
       primitiveType,
       fillMode: 'smart',
+      manualValues: [],
       ...selectedPrimitive?.defaultConfig,
     }
 
