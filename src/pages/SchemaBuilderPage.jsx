@@ -33,6 +33,7 @@ function createField(fieldType) {
     id,
     label: fieldType.label,
     type: fieldType.type,
+    manualValues: [],
     ...fieldType.defaultConfig,
   }
 }
