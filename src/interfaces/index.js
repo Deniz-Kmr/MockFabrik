@@ -192,166 +192,46 @@ export const TEMPLATES = [
     ],
     recordCount: 25,
   },
-]
-
-export const PROJECT_TEMPLATES = [
   {
-    id: 'ptpl-osb-erp-lite',
-    name: 'OsbErpLite',
-    description: 'Birbirine referansla bağlı 10 şemadan oluşan ERP demo projesi. Department, Position, Employee, Warehouse, BusinessPartner, Product, PurchaseOrder, PurchaseOrderLine, SalesOrder, SalesOrderLine, StockMovement ve LeaveRequest şemalarını içerir.',
-    schemaNames: [
-      'Department', 'Position', 'Employee', 'Warehouse', 'BusinessPartner',
-      'Product', 'PurchaseOrder', 'PurchaseOrderLine', 'SalesOrder', 'SalesOrderLine',
-      'StockMovement', 'LeaveRequest',
+    id: 'tpl-order',
+    name: 'Sipariş',
+    description: 'Müşteri adı, tarih, tutar, durum ve kargo bilgisiyle e-ticaret sipariş şeması.',
+    fields: [
+      { label: 'Müşteri', type: 'name' },
+      { label: 'E-posta', type: 'email' },
+      { label: 'Sipariş Tarihi', type: 'date' },
+      { label: 'Tutar', type: 'number', min: 50, max: 10000 },
+      { label: 'Durum', type: 'enum', options: [
+        { value: 'Tamamlandı', weight: 50 },
+        { value: 'Kargoda', weight: 25 },
+        { value: 'Hazırlanıyor', weight: 15 },
+        { value: 'İptal', weight: 10 },
+      ]},
+      { label: 'Şehir', type: 'city' },
     ],
-    schemas: {
-      Department: {
-        recordCount: 8,
-        fields: [
-          { label: 'Name', type: 'name' },
-          { label: 'ManagerId', type: 'reference', refSchemaName: 'Employee', nullable: true },
-        ],
-      },
-      Position: {
-        recordCount: 12,
-        fields: [
-          { label: 'Title', type: 'name' },
-          { label: 'Level', type: 'number', min: 1, max: 10 },
-        ],
-      },
-      Employee: {
-        recordCount: 50,
-        fields: [
-          { label: 'FullName', type: 'name' },
-          { label: 'NationalId', type: 'tcKimlikNo' },
-          { label: 'DepartmentId', type: 'reference', refSchemaName: 'Department' },
-          { label: 'PositionId', type: 'reference', refSchemaName: 'Position' },
-          { label: 'ManagerId', type: 'reference', refSchemaName: 'Employee', nullable: true },
-          { label: 'HireDate', type: 'date' },
-          { label: 'Salary', type: 'number', min: 15000, max: 80000 },
-          { label: 'Status', type: 'enum', options: [
-            { value: 'Active', weight: 80 },
-            { value: 'OnLeave', weight: 10 },
-            { value: 'Resigned', weight: 7 },
-            { value: 'Terminated', weight: 3 },
-          ]},
-        ],
-      },
-      Warehouse: {
-        recordCount: 5,
-        fields: [
-          { label: 'Name', type: 'name' },
-          { label: 'Location', type: 'turkishAddress' },
-        ],
-      },
-      BusinessPartner: {
-        recordCount: 30,
-        fields: [
-          { label: 'Name', type: 'turkishCompanyName' },
-          { label: 'TaxNumber', type: 'vergiKimlikNo' },
-          { label: 'Type', type: 'enum', options: [
-            { value: 'Customer', weight: 40 },
-            { value: 'Supplier', weight: 40 },
-            { value: 'Both', weight: 20 },
-          ]},
-          { label: 'Email', type: 'email' },
-          { label: 'Phone', type: 'turkishPhone' },
-          { label: 'Address', type: 'turkishAddress' },
-          { label: 'City', type: 'city' },
-          { label: 'IsActive', type: 'boolean' },
-        ],
-      },
-      Product: {
-        recordCount: 40,
-        fields: [
-          { label: 'Name', type: 'name' },
-          { label: 'SKU', type: 'uuid' },
-          { label: 'UnitPrice', type: 'number', min: 5, max: 5000 },
-          { label: 'StockQuantity', type: 'number', min: 0, max: 1000 },
-          { label: 'WarehouseId', type: 'reference', refSchemaName: 'Warehouse' },
-        ],
-      },
-      PurchaseOrder: {
-        recordCount: 20,
-        fields: [
-          { label: 'SupplierId', type: 'reference', refSchemaName: 'BusinessPartner' },
-          { label: 'OrderDate', type: 'date' },
-          { label: 'Status', type: 'enum', options: [
-            { value: 'Completed', weight: 60 },
-            { value: 'Pending', weight: 25 },
-            { value: 'Cancelled', weight: 15 },
-          ]},
-          { label: 'ApprovedByEmployeeId', type: 'reference', refSchemaName: 'Employee', nullable: true },
-          { label: 'TotalAmount', type: 'number', min: 1000, max: 500000 },
-        ],
-      },
-      PurchaseOrderLine: {
-        recordCount: 60,
-        fields: [
-          { label: 'PurchaseOrderId', type: 'reference', refSchemaName: 'PurchaseOrder' },
-          { label: 'ProductId', type: 'reference', refSchemaName: 'Product' },
-          { label: 'Quantity', type: 'number', min: 1, max: 100 },
-          { label: 'UnitPrice', type: 'number', min: 5, max: 5000 },
-        ],
-      },
-      SalesOrder: {
-        recordCount: 25,
-        fields: [
-          { label: 'CustomerId', type: 'reference', refSchemaName: 'BusinessPartner' },
-          { label: 'OrderDate', type: 'date' },
-          { label: 'Status', type: 'enum', options: [
-            { value: 'Completed', weight: 55 },
-            { value: 'Pending', weight: 30 },
-            { value: 'Cancelled', weight: 15 },
-          ]},
-          { label: 'ApprovedByEmployeeId', type: 'reference', refSchemaName: 'Employee', nullable: true },
-          { label: 'TotalAmount', type: 'number', min: 500, max: 300000 },
-        ],
-      },
-      SalesOrderLine: {
-        recordCount: 75,
-        fields: [
-          { label: 'SalesOrderId', type: 'reference', refSchemaName: 'SalesOrder' },
-          { label: 'ProductId', type: 'reference', refSchemaName: 'Product' },
-          { label: 'Quantity', type: 'number', min: 1, max: 50 },
-          { label: 'UnitPrice', type: 'number', min: 5, max: 5000 },
-        ],
-      },
-      StockMovement: {
-        recordCount: 80,
-        fields: [
-          { label: 'ProductId', type: 'reference', refSchemaName: 'Product' },
-          { label: 'Quantity', type: 'number', min: 1, max: 200 },
-          { label: 'MovementType', type: 'enum', options: [
-            { value: 'In', weight: 55 },
-            { value: 'Out', weight: 45 },
-          ]},
-          { label: 'Date', type: 'date' },
-          { label: 'Note', type: 'sentence' },
-        ],
-      },
-      LeaveRequest: {
-        recordCount: 30,
-        fields: [
-          { label: 'EmployeeId', type: 'reference', refSchemaName: 'Employee' },
-          { label: 'StartDate', type: 'date' },
-          { label: 'EndDate', type: 'date' },
-          { label: 'Reason', type: 'sentence' },
-          { label: 'Status', type: 'enum', options: [
-            { value: 'Approved', weight: 60 },
-            { value: 'Pending', weight: 25 },
-            { value: 'Rejected', weight: 15 },
-          ]},
-          { label: 'ApprovedByEmployeeId', type: 'reference', refSchemaName: 'Employee', nullable: true },
-        ],
-      },
-    },
-    generationOrderNames: [
-      'Department', 'Position', 'Warehouse', 'BusinessPartner',
-      'Employee', 'Product',
-      'PurchaseOrder', 'PurchaseOrderLine',
-      'SalesOrder', 'SalesOrderLine',
-      'StockMovement', 'LeaveRequest',
+    recordCount: 75,
+  },
+  {
+    id: 'tpl-employee',
+    name: 'Çalışan',
+    description: 'Ad, e-posta, telefon, departman, maaş ve işe giriş tarihiyle personel şeması.',
+    fields: [
+      { label: 'Ad Soyad', type: 'name' },
+      { label: 'E-posta', type: 'email' },
+      { label: 'Telefon', type: 'turkishPhone' },
+      { label: 'Departman', type: 'enum', options: [
+        { value: 'Yazılım', weight: 30 },
+        { value: 'Pazarlama', weight: 20 },
+        { value: 'İnsan Kaynakları', weight: 15 },
+        { value: 'Finans', weight: 15 },
+        { value: 'Satış', weight: 20 },
+      ]},
+      { label: 'Maaş', type: 'number', min: 20000, max: 80000 },
+      { label: 'İşe Giriş Tarihi', type: 'date' },
+      { label: 'Aktif', type: 'boolean' },
     ],
+    recordCount: 40,
   },
 ]
+
+export const PROJECT_TEMPLATES = []

@@ -98,26 +98,28 @@ export default function TemplateGalleryPage() {
         </div>
       </section>
 
-      <section>
-        <h2 className="font-heading text-xl font-semibold text-text-primary mb-4">
-          Proje Şablonları
-        </h2>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {PROJECT_TEMPLATES.map((tpl) => (
-            <TemplateCard
-              key={tpl.id}
-              name={tpl.name}
-              description={tpl.description}
-              meta={[
-                `${tpl.schemaNames.length} şema`,
-                ...tpl.schemaNames.slice(0, 4).map((n) => n),
-                tpl.schemaNames.length > 4 ? `+${tpl.schemaNames.length - 4} daha` : null,
-              ].filter(Boolean)}
-              onUse={() => handleUseProjectTemplate(tpl)}
-            />
-          ))}
-        </div>
-      </section>
+      {PROJECT_TEMPLATES.length > 0 && (
+        <section>
+          <h2 className="font-heading text-xl font-semibold text-text-primary mb-4">
+            Proje Şablonları
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {PROJECT_TEMPLATES.map((tpl) => (
+              <TemplateCard
+                key={tpl.id}
+                name={tpl.name}
+                description={tpl.description}
+                meta={[
+                  `${tpl.schemaNames.length} şema`,
+                  ...tpl.schemaNames.slice(0, 4).map((n) => n),
+                  tpl.schemaNames.length > 4 ? `+${tpl.schemaNames.length - 4} daha` : null,
+                ].filter(Boolean)}
+                onUse={() => handleUseProjectTemplate(tpl)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   )
 }
