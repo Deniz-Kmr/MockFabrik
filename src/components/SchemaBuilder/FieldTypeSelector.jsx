@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FIELD_TYPES } from '../../interfaces'
+import { FIELD_TYPES, FIELD_TYPE_ICONS } from '../../interfaces'
 import CustomFieldEditor from './CustomFieldEditor'
 
 const BASIC_TYPES = ['name', 'email', 'number', 'date', 'city', 'phone', 'sentence', 'boolean', 'avatar', 'uuid']
@@ -17,9 +17,10 @@ export default function FieldTypeSelector({ onSelect, onAddCustomField }) {
         onClick={() => onSelect?.(ft)}
         className="flex items-center gap-2.5 rounded-lg bg-bg p-3 text-left border border-text-secondary/10 hover:border-accent hover:bg-accent/5 transition-colors duration-200 cursor-pointer focus-accent"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-md bg-panel text-sm font-mono text-accent-secondary">
-          {ft.icon}
-        </span>
+        <span
+          className="flex h-8 w-8 items-center justify-center rounded-md bg-panel text-accent-secondary"
+          dangerouslySetInnerHTML={{ __html: FIELD_TYPE_ICONS[ft.type] || '' }}
+        />
         <span className="text-sm text-text-primary">{ft.label}</span>
       </button>
     )
