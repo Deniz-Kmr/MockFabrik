@@ -263,18 +263,18 @@ export default function ProjectBuilderPage() {
           {activeSchema && (
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
               <div className="lg:col-span-3 space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                     <input
                       type="text"
                       value={activeSchema.name}
                       onChange={(e) => handleUpdateSchemaName(activeSchemaId, e.target.value)}
-                      className="bg-transparent font-heading text-lg font-semibold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors"
+                      className="bg-transparent font-heading text-lg font-semibold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors w-full sm:w-auto"
                     />
                     <span className="text-xs font-mono text-text-secondary">{activeSchema.fields.length} alan</span>
                     <BulkFillModeToggle fields={activeSchema.fields} onBulkChange={handleBulkFillModeChange} />
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <Button variant="ghost" size="sm" onClick={() => setIsTypeSelectorOpen(true)}>
                       + Alan Ekle
                     </Button>

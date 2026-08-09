@@ -31,9 +31,9 @@ export default function ExportPanel({ content, language, filename }) {
 
   return (
     <div className="rounded-xl bg-panel border border-text-secondary/10 overflow-hidden">
-      <div className="flex items-center justify-between border-b border-text-secondary/10 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-text-secondary/10 px-4 py-3">
         <span className="text-xs font-mono text-text-secondary uppercase">{language}</span>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleCopy}
             className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-text-secondary border border-text-secondary/20 hover:text-accent hover:border-accent/30 transition-colors cursor-pointer focus-accent"
