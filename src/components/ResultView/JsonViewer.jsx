@@ -1,7 +1,7 @@
-export default function JsonViewer() {
-  return (
-    <div className="rounded-xl bg-panel border border-text-secondary/10 p-8 text-center">
-      <p className="text-sm text-text-secondary font-mono">JSON export — yakında eklenecek.</p>
-    </div>
-  )
+import { toJSON } from '../../utils/exportFormatters'
+import ExportPanel from './ExportPanel'
+
+export default function JsonViewer({ records }) {
+  const content = toJSON(records)
+  return <ExportPanel content={content} language="json" filename="data.json" />
 }

@@ -1,7 +1,7 @@
-export default function SqlView() {
-  return (
-    <div className="rounded-xl bg-panel border border-text-secondary/10 p-8 text-center">
-      <p className="text-sm text-text-secondary font-mono">SQL export — yakında eklenecek.</p>
-    </div>
-  )
+import { toSQL } from '../../utils/exportFormatters'
+import ExportPanel from './ExportPanel'
+
+export default function SqlView({ records, fields, tableName }) {
+  const content = toSQL(records, fields, tableName)
+  return <ExportPanel content={content} language="sql" filename={`${tableName}.sql`} />
 }

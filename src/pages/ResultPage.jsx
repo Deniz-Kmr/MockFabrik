@@ -63,9 +63,9 @@ export default function ResultPage() {
       </div>
 
       {activeTab === 'cards' && <CardGrid records={records} fields={fields} />}
-      {activeTab === 'json' && <JsonViewer />}
-      {activeTab === 'csv' && <CsvView />}
-      {activeTab === 'sql' && <SqlView />}
+      {activeTab === 'json' && <JsonViewer records={records} />}
+      {activeTab === 'csv' && <CsvView records={records} fields={fields} />}
+      {activeTab === 'sql' && <SqlView records={records} fields={fields} tableName={schemaName || 'Data'} />}
     </div>
   )
 }
