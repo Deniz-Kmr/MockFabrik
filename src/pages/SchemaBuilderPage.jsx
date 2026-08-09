@@ -129,22 +129,22 @@ export default function SchemaBuilderPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <input
             type="text"
             value={schemaName}
             onChange={(e) => setSchemaName(e.target.value)}
-            className="bg-transparent font-heading text-3xl font-bold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors"
+            className="bg-transparent font-heading text-2xl sm:text-3xl font-bold text-text-primary outline-none border-b border-transparent hover:border-text-secondary/30 focus:border-accent transition-colors w-full"
           />
           <p className="mt-1 text-sm text-text-secondary">Alanları ekle, sırala ve önizle.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Button variant="ghost" size="sm" onClick={() => setIsTypeSelectorOpen(true)}>
             + Alan Ekle
           </Button>
           <Button variant="ghost" size="sm" onClick={handleSave} disabled={fields.length === 0}>
-            {editId ? 'Şemayı Güncelle' : 'Şemayı Kaydet'}
+            {editId ? 'Güncelle' : 'Kaydet'}
           </Button>
           <Button size="sm" onClick={handleGenerate} disabled={fields.length === 0}>
             Üret
