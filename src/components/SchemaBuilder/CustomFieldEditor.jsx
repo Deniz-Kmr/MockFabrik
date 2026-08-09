@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { PRIMITIVE_TYPES } from '../../interfaces'
+import { PRIMITIVE_TYPES, PRIMITIVE_TYPE_ICONS } from '../../interfaces'
 
 export default function CustomFieldEditor({ onAdd }) {
   const [label, setLabel] = useState('')
@@ -61,7 +61,7 @@ export default function CustomFieldEditor({ onAdd }) {
                   : 'border-text-secondary/10 bg-bg text-text-secondary hover:border-accent/30 hover:text-text-primary'
               }`}
             >
-              <span className="text-xs font-mono font-medium">{pt.icon}</span>
+              <span className="text-xs font-mono font-medium" dangerouslySetInnerHTML={{ __html: PRIMITIVE_TYPE_ICONS[pt.value] || '' }} />
               <span className="text-xs font-mono">{pt.label}</span>
             </button>
           ))}

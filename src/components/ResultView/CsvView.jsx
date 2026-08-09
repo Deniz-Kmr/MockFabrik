@@ -1,7 +1,7 @@
-export default function CsvView() {
-  return (
-    <div className="rounded-xl bg-panel border border-text-secondary/10 p-8 text-center">
-      <p className="text-sm text-text-secondary font-mono">CSV export — yakında eklenecek.</p>
-    </div>
-  )
+import { toCSV } from '../../utils/exportFormatters'
+import ExportPanel from './ExportPanel'
+
+export default function CsvView({ records, fields }) {
+  const content = toCSV(records, fields)
+  return <ExportPanel content={content} language="csv" filename="data.csv" />
 }
