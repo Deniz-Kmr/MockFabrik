@@ -135,7 +135,7 @@ export default function FieldBlock({ field, onDelete, onUpdate, schemas, recordC
       style={style}
       className="group rounded-lg bg-panel p-4 glow-card"
     >
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
           <div
             {...attributes}
@@ -180,7 +180,7 @@ export default function FieldBlock({ field, onDelete, onUpdate, schemas, recordC
           </div>
         </div>
 
-        <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+        <div className="flex items-center gap-2 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200">
           {!field.isCustom && field.type === 'number' && (
             <div className="flex items-center gap-2 mr-2">
               <input
